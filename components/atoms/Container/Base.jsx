@@ -4,8 +4,8 @@ import { NightModeProviderContext } from "../../providers/NightModeProvider"
 
 const StyledContainer = styled.View`
 
-    ${({color}) => {
-        return `background-color: ${color};`
+    ${({color, theme}) => {
+        return `background-color: ${theme.primary};`
     }}
 `
 
