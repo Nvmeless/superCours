@@ -4,7 +4,7 @@ export const Home = (props) => {
 
 
   return (
-    <Template.Base {...props} title='Home Page'>Home</Template.Base>
+    <Template.Base {...props} data={[]} title='Home Page'>Home</Template.Base>
   )
 }
 

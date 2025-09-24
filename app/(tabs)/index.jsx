@@ -1,24 +1,25 @@
 import { Doggo } from '@/components/pages/Doggo';
 import { Home } from '@/components/pages/Home';
 import { NightModeProvider } from '@/components/providers/NightModeProvider';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from 'react';
 import { ThemeProvider } from 'styled-components/native';
 export default function HomeScreen() {
+  const [nightMode, setNightMode] = useState(false)
+  const [content, setContent] = useState('dogito')
+  
+  const queryClient = new QueryClient();
+
   const dayTheme ={
         primary:"blue",
         secondary:"white",
-  }
-
-
-  
+  }  
   const nightTheme ={
  
         primary:"white",
         secondary:"blue",
       
   }
-  const [nightMode, setNightMode] = useState(false)
-const [content, setContent] = useState('dogito')
   const menu = {
     callback: setContent,
     tabs:  [{
@@ -31,6 +32,7 @@ const [content, setContent] = useState('dogito')
     }]
   }
    
+
   
 
 const displayContent = () => {
@@ -43,7 +45,7 @@ const displayContent = () => {
 }
 
   return (
-    
+    <QueryClientProvider client={queryClient}>
     <NightModeProvider value={{
       changeNight : (isNight) => {setNightMode(isNight)},
       isNight: nightMode
@@ -55,6 +57,7 @@ const displayContent = () => {
       
       </ThemeProvider>
     </NightModeProvider>
+    </QueryClientProvider>
   );
 }
 
