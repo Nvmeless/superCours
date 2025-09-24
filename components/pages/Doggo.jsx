@@ -7,22 +7,24 @@ export const Doggo = (props) => {
   //https://dog.ceo/api/breeds/image/random
   const [loaded, setLoaded] = useState(false)
   const [message, setMessage] =useState(null);
-  const query = useQuery({
-    queryKey:["randomDoggo"],
-    queryFn: async () => {
+  const getRandomDogo = async () => {
       const options = {
       method: 'GET',
-      url: 'https://dog.ceo/api/breeds/image/random',
+      url: 'https://dog.ceo/api/breed/dachshund/images',
     };
 
     try {
       const { data } = await axios.request(options);
       setMessage(data)
+      
       return data;
     } catch (error) {
       return error;
     }
     } 
+  const query = useQuery({
+    queryKey:["randomDoggo"],
+    queryFn: getRandomDogo
   })
   useEffect(() => {
     if(query?.status === "success"){
@@ -37,7 +39,7 @@ export const Doggo = (props) => {
 <>
     {
       loaded ? 
-      (<Template.Base title={"Potis chien tro boubou"} data={message} {...props}></Template.Base>)
+      (<Template.Dual callback={getRandomDogo} title={"Potis chien tro boubou"} data={message} {...props}></Template.Dual>)
       :
 (<Template.Base title={"Attention, petit chien mignon imminent"} data={query} {...props}></Template.Base>)
     }

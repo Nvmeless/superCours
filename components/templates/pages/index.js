@@ -1,3 +1,4 @@
 import Base from './Base';
-export { Base };
+import Dual from "./Dual";
+export { Base, Dual };
 

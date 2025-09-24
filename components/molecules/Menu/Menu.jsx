@@ -5,13 +5,11 @@ const Menu = ({menu}) => {
 
   return (
   <Container.Menu>
-
     {
         menu?.tabs.map((x, i) => {
             return (    <Button.Menu key={componentId + i} callback={() => { menu.callback(x.value)}}>{x.name}</Button.Menu>)
         })
     }
-
   </Container.Menu>
   )
 }

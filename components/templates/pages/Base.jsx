@@ -1,11 +1,11 @@
 import { Button, Container, Typography } from '../../atoms'
 import { Card, Menu } from "../../molecules"
-const Base = ({menu, title, data}) => {
+const Base = ({callback = () => {},menu, title, data}) => {
 
-  const displayData= ( datas) => {
-    if(data !== null){
+  const displayData= ( datas = null) => {
+    if(datas !== null){
 
-    if(data.constructor === Array){
+    if(datas.constructor === Array){
       return datas
     }
     else {
@@ -17,11 +17,11 @@ const Base = ({menu, title, data}) => {
 
   return (
         <Container.Base color="blue">
-          <Button.Base ><Typography.Title>Changer le theme</Typography.Title></Button.Base>
+          <Button.Base callback={callback} ><Typography.Title>Changer le theme</Typography.Title></Button.Base>
           <Menu.Menu menu={menu}></Menu.Menu>
           <Card.Title color="green">{title}</Card.Title>
-          {displayData(data).map((x) => {
-            return <img   src={x.message}></img>
+          {displayData(data.message).map((x) => {
+            return <Card.Dog img={x}></Card.Dog>
           })}
         </Container.Base>
   )

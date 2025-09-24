@@ -9,7 +9,7 @@ const Base = ({callback, ...props}) => {
     const nightContext = useContext(NightModeProviderContext);
 
   return (
-    <StyledButton onPress={() => {nightContext.changeNight(!nightContext.isNight)}} {...props}></StyledButton>
+    <StyledButton onPress={callback} {...props}></StyledButton>
   )
 }
 
