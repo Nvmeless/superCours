@@ -1,16 +1,16 @@
-import { Button, Container, Typography } from '@/components/atoms';
-import { Card } from '@/components/molecules';
+import { Doggo } from '@/components/pages/Doggo';
+import { Home } from '@/components/pages/Home';
 import { NightModeProvider } from '@/components/providers/NightModeProvider';
 import { useState } from 'react';
 import { ThemeProvider } from 'styled-components/native';
 export default function HomeScreen() {
   const dayTheme ={
- 
         primary:"blue",
         secondary:"white",
-      
   }
 
+
+  
   const nightTheme ={
  
         primary:"white",
@@ -18,6 +18,30 @@ export default function HomeScreen() {
       
   }
   const [nightMode, setNightMode] = useState(false)
+const [content, setContent] = useState('dogito')
+  const menu = {
+    callback: setContent,
+    tabs:  [{
+      name: "Home",
+      value: "home"
+    },
+     {
+      name: "Doggos",
+      value: "dogito",
+    }]
+  }
+   
+  
+
+const displayContent = () => {
+    switch (content) {
+      case "dogito":
+        return <Doggo menu={menu}></Doggo>
+      default:
+        return <Home menu={menu}></Home>
+    }
+}
+
   return (
     
     <NightModeProvider value={{
@@ -27,10 +51,8 @@ export default function HomeScreen() {
     <ThemeProvider theme={
      nightMode ? dayTheme : nightTheme
     }>
-        <Container.Base color="blue">
-          <Button.Base ><Typography.Title>{nightMode ? "night" : "day"}</Typography.Title></Button.Base>
-          <Card.Title color="green">Super App</Card.Title>
-        </Container.Base>
+      {displayContent()}
+      
       </ThemeProvider>
     </NightModeProvider>
   );
